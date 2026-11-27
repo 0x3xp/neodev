@@ -129,7 +129,7 @@ function M.restart_clangd(bufnr)
         affected_bufs[b] = true
       end
     end
-    client:stop(true)
+    client:stop()
   end
 
   vim.defer_fn(function()
@@ -312,16 +312,13 @@ function M.setup()
   did_setup = true
   local group = vim.api.nvim_create_augroup("NeoDevWin32", { clear = true })
 
-  -- If user adds #include <windows.h> to a fresh file and saves while clangd is in Linux mode,
+  -- If user adds #include <windows.h> to a fresh file (even before saving) while clangd is in Linux mode,
   -- automatically switch clangd to x86_64-w64-mingw32 when no .clangd/compile_commands.json exists.
-  vim.api.nvim_create_autocmd("BufWritePost", {
+  vim.api.nvim_create_autocmd({ "BufWritePost", "InsertLeave" }, {
     group = group,
     pattern = { "*.c", "*.h", "*.cpp", "*.hpp", "*.cc", "*.cxx" },
     callback = function(ev)
       if M.forced_target then
-        return
-      end
-      if not M.buffer_has_win_headers(ev.buf) then
         return
       end
       local clients = vim.lsp.get_clients { name = "clangd", bufnr = ev.buf }
@@ -329,15 +326,18 @@ function M.setup()
         return
       end
       local client = clients[1]
+      if client.config._neodev_win32_target then
+        return
+      end
+      if not M.buffer_has_win_headers(ev.buf) then
+        return
+      end
       local root = client.config.root_dir
       if M.has_project_clangd_config(root) then
         return
       end
-      local active_target = client.config._neodev_win32_target
-      if not active_target then
-        M.restart_clangd(ev.buf)
-        vim.notify("Win32 headers detected — switched clangd to x86_64-w64-mingw32", vim.log.levels.INFO)
-      end
+      M.restart_clangd(ev.buf)
+      vim.notify("Win32 headers detected — switched clangd to x86_64-w64-mingw32", vim.log.levels.INFO)
     end,
   })
 
