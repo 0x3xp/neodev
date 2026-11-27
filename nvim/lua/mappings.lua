@@ -38,6 +38,13 @@ map("n", "<leader>hx", function()
 end, { desc = "Toggle Hex dump mode (xxd)" })
 
 -------------------------------------------------------------------------------
+-- Windows Security Research & Win32/NTAPI Tooling
+-------------------------------------------------------------------------------
+map("n", "<leader>ws", "<cmd>WinAPI<CR>", { desc = "WinAPI: Search Win32/NTAPI prototypes" })
+map("n", "<leader>wt", "<cmd>Win32Target<CR>", { desc = "Win32: Cycle clangd target (x64/x86/Linux)" })
+map("n", "<leader>wc", "<cmd>Win32Clangd<CR>", { desc = "Win32: Create .clangd MinGW config" })
+
+-------------------------------------------------------------------------------
 -- Debugger (DAP) Keybindings for C, C++, Rust, ASM
 -------------------------------------------------------------------------------
 map("n", "<F5>", function()

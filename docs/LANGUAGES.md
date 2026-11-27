@@ -27,6 +27,14 @@ compiledb make
 ```
 Symlink or copy `compile_commands.json` to your project root. `clangd` detects it automatically.
 
+### Windows Security Research (MinGW-w64 & NTAPI)
+- **Automatic Win32 Detection**: Standalone C/C++ files containing `#include <windows.h>`, `<winternl.h>`, `<winhttp.h>`, `<tlhelp32.h>`, etc. automatically configure `clangd` for `x86_64-w64-mingw32` (when no `.clangd` or `compile_commands.json` is present), giving full AST completion, prototypes, parameter placeholders, hover docs (`K`), and signature help (`<A-s>` / `<leader>ls`).
+- **Always-On Win32 & NTAPI Completion**: An offline `winapi` `nvim-cmp` source indexes 7,000+ MinGW Win32 APIs plus curated undocumented NTAPIs (`NtAllocateVirtualMemory`, `NtCreateThreadEx`, `NtProtectVirtualMemory`, `LdrLoadDll`, `EtwEventWrite`, etc.) with DLLs, linker flags (`-luser32`, `-lwinhttp`, etc.), and dynamic `typedef` snippets — even before `#include <windows.h>` is written.
+- **Commands & Shortcuts**:
+  - `<leader>ws` / `:WinAPI` — Telescope Win32/NTAPI prototype & security reference (`<CR>` inserts call, `<C-t>` inserts dynamic `typedef`).
+  - `<leader>wt` / `:Win32Target` — Cycle `clangd` target (`x86_64-w64-mingw32` ↔ `i686-w64-mingw32` ↔ native Linux).
+  - `<leader>wc` / `:Win32Clangd [x64|x86]` — Generate a `.clangd` file for MinGW-w64 in your project root.
+
 ### Formatting
 Press **`<leader>fm`** to format your code using `clang-format` according to your project's `.clang-format` rules.
 

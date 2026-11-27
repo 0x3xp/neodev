@@ -24,6 +24,21 @@ return {
     end,
   },
 
+  -- Extend nvim-cmp with Win32 & NTAPI prototype completions
+  {
+    "hrsh7th/nvim-cmp",
+    opts = function(_, opts)
+      require("configs.win32_cmp").register()
+      opts.sources = opts.sources or {}
+      table.insert(opts.sources, {
+        name = "winapi",
+        priority = 50,
+        max_item_count = 15,
+      })
+      return opts
+    end,
+  },
+
   {
     "nvim-treesitter/nvim-treesitter",
     opts = {

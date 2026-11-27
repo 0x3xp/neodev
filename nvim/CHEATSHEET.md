@@ -66,6 +66,7 @@ Active Language Servers:
 | Shortcut | Description |
 |---|---|
 | `K` | Hover documentation (types, register info, asm opcode details) |
+| `<A-s>` / `<leader>ls` | Trigger function signature / parameter prototype popup |
 | `gd` | Go to definition |
 | `gD` | Go to declaration |
 | `gi` | Go to implementation |
@@ -106,6 +107,9 @@ Works seamlessly on **C**, **C++**, **Rust**, and **Assembly** binaries!
 
 | Shortcut / Command | Description |
 |---|---|
+| `<leader>ws` / `:WinAPI` | **Win32 & NTAPI Prototype Browser**: Search 7,000+ Win32 & undocumented NTAPI (`NtCreateThreadEx`, `NtAllocateVirtualMemory`, etc.) prototypes, DLLs, link flags, and security notes (`<CR>` insert call, `<C-t>` insert `typedef`) |
+| `<leader>wt` / `:Win32Target` | **Cycle `clangd` Target**: Switch between `x86_64-w64-mingw32`, `i686-w64-mingw32`, and native Linux (auto-detected on `#include <windows.h>`) |
+| `<leader>wc` / `:Win32Clangd` | **Write `.clangd`**: Generate a project-local `.clangd` configured for MinGW-w64 (`x64` or `x86`) |
 | `<leader>hx` | **Toggle Hex Mode (`xxd`)**: Converts buffer to hex dump with offsets and ASCII. Edit hex directly, then press `<leader>hx` again to convert back to raw binary! |
 | `<A-i>` | Quick floating terminal for running `checksec`, `objdump`, `readelf`, `gdb`, or `radare2` |
 | `:Mason` | Open Mason package manager UI to install or update LSPs, DAPs, and linters |

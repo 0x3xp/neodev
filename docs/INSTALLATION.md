@@ -18,6 +18,7 @@ sudo apt install -y \
   build-essential \
   clang \
   clangd \
+  mingw-w64 \
   gdb \
   xxd \
   ripgrep \

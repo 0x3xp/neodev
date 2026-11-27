@@ -33,7 +33,8 @@ This repository packages a battle-tested, modular Neovim configuration based on 
 
 - **Ayu Dark & JetBrains Mono**: Clean, high-contrast dark palette tailored for long reading sessions of dense C code and disassembly.
 - **Rust Tooling**: `rust-analyzer` configured with **Clippy on save**, procedural macro expansion, and toggleable inline **Inlay Hints** (`<leader>ih`).
-- **C & C++ Tooling**: `clangd` with background indexing, `clang-tidy` analysis, and parameter placeholders.
+- **C & C++ Tooling**: `clangd` with background indexing, `clang-tidy` analysis, parameter placeholders, and automatic **MinGW-w64 (`x86_64-w64-mingw32`)** detection for Windows targets.
+- **Win32 & NTAPI Research Engine**: Always-on `nvim-cmp` prototype suggestions + Telescope `:WinAPI` browser (`<leader>ws`) covering 7,000+ MinGW Win32 APIs and undocumented NTAPIs (`NtCreateThreadEx`, `NtAllocateVirtualMemory`, etc.) with DLLs, linker flags, and `GetProcAddress` `typedef` generation.
 - **Assembly Intelligence**: `asm-lsp` supporting x86_64, ARM, NASM, and GAS. Hover over any opcode with `K` to read its official instruction manual entry and flag effects.
 - **In-Editor GDB / GEF Debugging**: Fully configured `nvim-dap` interface. Launch binaries, stop at entry, attach to running PIDs, and inspect scopes, watches, and call stacks.
 - **Live Hex Mode**: Hit `<leader>hx` on any file to toggle a raw hex dump view (`xxd`) with byte offsets and ASCII side-by-side. Make your edits and toggle it back to raw binary.
@@ -147,6 +148,7 @@ If not already installed, run:
 | Shortcut | Action |
 |---|---|
 | `K` | **Hover Documentation** (type info, CPU opcode manuals) |
+| `<A-s>` / `<leader>ls` | **Signature Help** (function prototype & active parameter) |
 | `gd` | **Go to Definition** |
 | `gD` | **Go to Declaration** |
 | `gi` | **Go to Implementation** |
@@ -173,6 +175,9 @@ If not already installed, run:
 ### Hacker & Low-Level Utilities
 | Shortcut | Action | Description |
 |---|---|---|
+| `<leader>ws` | **Win32 / NTAPI Lookup** | Fuzzy-search Win32 & undocumented NTAPI prototypes, DLLs, and `typedef`s (`:WinAPI`). |
+| `<leader>wt` | **Cycle Win32 Target** | Toggle `clangd` between `x86_64-w64-mingw32`, `i686-w64-mingw32`, and Linux (`:Win32Target`). |
+| `<leader>wc` | **Write `.clangd`** | Create project `.clangd` for MinGW-w64 cross-compilation (`:Win32Clangd`). |
 | `<leader>hx` | **Toggle Hex Mode** | Converts buffer to hex dump (`%!xxd`) with offsets and ASCII. Edit bytes, hit `<leader>hx` to convert back to binary (`%!xxd -r`)! |
 | `<A-i>` | **Floating Terminal** | Instant scratchpad shell for `objdump`, `readelf`, `checksec`, or `r2`. |
 | `<leader>v` / `<leader>h` | **Split Terminals** | Opens dedicated vertical or horizontal terminal splits. |

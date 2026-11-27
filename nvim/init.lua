@@ -1,3 +1,6 @@
+-- Disable OSC 52 terminal capability queries to prevent QTerminal from echoing '+q4d73' into the screen
+vim.g.termfeatures = { osc52 = false }
+
 -- Safely wrap vim.treesitter.start so missing parsers gracefully fall back to syntax highlighting
 local orig_ts_start = vim.treesitter.start
 vim.treesitter.start = function(...)

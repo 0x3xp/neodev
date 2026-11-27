@@ -1,8 +1,10 @@
 local lspconfig = require "lspconfig"
 local nvlsp = require "nvchad.configs.lspconfig"
+local win32 = require "configs.win32"
 
 -- Load NvChad base LSP defaults (capabilities, diagnostic styling, lua_ls, on_init, on_attach)
 nvlsp.defaults()
+win32.setup()
 
 -- Global/Buffer LSP keymaps helper
 vim.api.nvim_create_autocmd("LspAttach", {
@@ -22,6 +24,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
     -- Information & Actions
     map("n", "K", vim.lsp.buf.hover, opts "Hover documentation")
+    map({ "n", "i" }, "<A-s>", vim.lsp.buf.signature_help, opts "Signature help")
+    map("n", "<leader>ls", vim.lsp.buf.signature_help, opts "Signature help")
     map("n", "<leader>ca", vim.lsp.buf.code_action, opts "Code action")
     map("n", "<leader>ra", require("nvchad.lsp.renamer"), opts "Rename symbol")
 
@@ -42,7 +46,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
   end,
 })
 
--- Clangd configuration for C/C++
+-- Clangd configuration for C/C++ (Linux & MinGW-w64 Win32/Win64)
 vim.lsp.config("clangd", {
   cmd = {
     "clangd",
@@ -52,12 +56,31 @@ vim.lsp.config("clangd", {
     "--completion-style=detailed",
     "--function-arg-placeholders",
     "--fallback-style=llvm",
+    "--query-driver=/usr/bin/*w64-mingw32*,/usr/bin/gcc*,/usr/bin/g++*,/usr/bin/clang*",
   },
+  root_dir = function(bufnr, on_dir)
+    local markers = {
+      ".clangd",
+      ".clang-tidy",
+      ".clang-format",
+      "compile_commands.json",
+      "compile_flags.txt",
+      "configure.ac",
+      ".git",
+    }
+    local root = vim.fs.root(bufnr, markers)
+    if not root then
+      local name = vim.api.nvim_buf_get_name(bufnr)
+      root = name ~= "" and vim.fs.dirname(name) or vim.fn.getcwd()
+    end
+    on_dir(root)
+  end,
   init_options = {
     usePlaceholders = true,
     completeUnimported = true,
     clangdFileStatus = true,
   },
+  before_init = win32.on_clangd_before_init,
 })
 
 -- Rust-analyzer configuration

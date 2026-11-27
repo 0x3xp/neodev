@@ -59,6 +59,7 @@
 | Key | Action | Details |
 |---|---|---|
 | `K` | **Hover Documentation** | Displays type info, parameter docstrings, or **CPU opcode manuals & registers** |
+| `<A-s>` / `<leader>ls` | **Signature Help** | Displays function prototype & active parameter highlight while typing |
 | `gd` | **Go to Definition** | Jump to where symbol is defined |
 | `gD` | **Go to Declaration** | Jump to header declaration |
 | `gi` | **Go to Implementation** | Jump to trait / interface implementation |
@@ -96,6 +97,9 @@
 
 | Key | Action | Description |
 |---|---|---|
+| `<leader>ws` | **WinAPI Lookup (`:WinAPI`)** | Fuzzy-search 7,000+ Win32 & NTAPI prototypes, DLLs, and security notes (`<CR>` call, `<C-t>` `typedef`). |
+| `<leader>wt` | **Win32 Target (`:Win32Target`)** | Cycle `clangd` target between `x86_64-w64-mingw32`, `i686-w64-mingw32`, and native Linux. |
+| `<leader>wc` | **Write `.clangd` (`:Win32Clangd`)** | Creates a project-root `.clangd` configured for MinGW-w64 cross-compilation. |
 | `<leader>hx` | **Toggle Hex Mode** | Runs `%!xxd` to convert buffer to a hex dump with byte offsets. Edit bytes in hex, then press `<leader>hx` again to convert back to raw binary (`%!xxd -r`)! |
 | `<A-i>` | **Floating Scratchpad** | Toggles a floating terminal over your code for fast CLI commands (`checksec`, `objdump`, `readelf`, `r2`). |
 | `<A-h>` | **Bottom Terminal** | Toggles a horizontal terminal drawer at the bottom. |
